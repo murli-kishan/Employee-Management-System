@@ -4,6 +4,9 @@ This project started as an Employee Management System built by [Shivank](https:/
 
 I built this twice. The 1st version ran locally on Windows with a basic Jenkins pipeline. This version is a full rebuild on EC2, done properly this time, with real CD through Ansible instead of manually deploying by hand.
 
+### Live Application in Browser
+![App Running](screenshots/app-browser.png)
+
 ## Tech Stack
 
 **Application:** React, Vite, Node.js, Express.js, MongoDB, Mongoose
@@ -12,7 +15,6 @@ I built this twice. The 1st version ran locally on Windows with a basic Jenkins 
 ## Architecture
 
 The setup runs across two separate EC2 instances, which mirrors how CI/CD is usually kept separate from the servers actually running the application:
-
 - **App Server** - runs the application itself: MongoDB, backend, and frontend, all through Docker Compose.
 - **CI/CD Server** - runs Jenkins and Ansible. Jenkins builds and pushes the Docker images; Ansible connects over SSH to deploy them to the App Server.
 
@@ -23,6 +25,9 @@ GitHub push → Jenkins builds & pushes images → Docker Hub → Ansible deploy
 ## CI/CD Pipeline
 
 Jenkins runs this pipeline on every push to `main`, triggered automatically via Poll SCM:
+
+### Full Pipeline Run (All Stages Green)
+![Pipeline Success](screenshots/pipeline-success.png)
 
 ```
 Checkout
@@ -85,9 +90,10 @@ Jenkins passes its own build number straight through to Ansible, so whatever Jen
 
 **Ansible layout on the CI/CD server:**
 
-- `/etc/ansible/hosts`  the inventory, listing the App Server's address and which SSH key to use.
-- `/opt/ansible/ansible-key.pem`  the private SSH key used to connect to the App Server. Owned by the `jenkins` user, permissions locked to `400`. This file never goes into Git.
-- Everything else (`deploy.yml`, `ansible.cfg`, `templates/`, `vars/`) lives in this repository, under `ansible/`, and is pulled fresh by Jenkins on every run.
+- `/etc/ansible/hosts` - the inventory listing Instance A's private IP (`172.31.8.108`) and SSH key path.
+- `/etc/ansible/ansible.cfg` - global Ansible configuration (`host_key_checking = False`) so Jenkins runs without interactive SSH prompts.
+- `/etc/ansible/ansible-key.pem` - the private SSH key used to connect to Instance A, owned by `jenkins` with `400` permissions (never committed to Git).
+- `ansible/` in this repository (`deploy.yml`, `templates/`, `vars/`) - pulled fresh by Jenkins on every run.
 
 ### Rolling back to a previous build
 
@@ -111,11 +117,15 @@ If you want to set this up on your own EC2 instances:
 
 ## Screenshots
 
-- Jenkins dashboard and build history - `screenshots/jenkins-dashboard.png`
-- A full pipeline run, all stages green - `screenshots/pipeline-success.png`
-- Docker Hub showing both images with build-numbered tags  `screenshots/dockerhub-tags.png`
-- Containers running on the App Server - `screenshots/instance-a-containers.png`
-- The app running in the browser - `screenshots/app-running.png`
+### Docker Hub Build-Numbered Tags
+![Docker Hub Tags](screenshots/dockerhub-tags.png)
+
+### Jenkins Dashboard & Build History
+![Jenkins Dashboard](screenshots/jenkins-dashboard.png)
+
+### Running Containers on Instance A
+![Running Containers](screenshots/containers.png)
+
 
 ## Troubleshooting
 

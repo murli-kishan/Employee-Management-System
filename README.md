@@ -9,8 +9,11 @@ I built this twice. The 1st version ran locally on Windows with a basic Jenkins 
 
 ## Tech Stack
 
-**Application:** React, Vite, Node.js, Express.js, MongoDB, Mongoose
-**DevOps:** Git, Docker, Docker Compose, Jenkins, Ansible, Nginx
+## Tech Stack
+
+**Application (built by [Shivank](https://github.com/ShivankK26)):** React, Vite, Node.js, Express.js, MongoDB, Mongoose
+
+**DevOps (my work):** Git, Docker, Docker Compose, Jenkins, Ansible, Nginx, AWS EC2
 
 ## Architecture
 

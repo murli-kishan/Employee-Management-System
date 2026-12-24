@@ -1,6 +1,6 @@
 # Employee Management System — DevOps CI/CD
 
-This project started as an Employee Management System built by [Shivank](https://github.com/ShivankK26) using the MERN stack. I forked it and used it as the base for building a full DevOps workflow around it - Docker, Jenkins, and Ansible, all running on AWS EC2.
+Automated Jenkins CI/CD pipeline that builds Docker images for a sample 3-tier Employee Management System (React/Node/MongoDB) and pushes versioned images to Docker Hub on every Git push. (Application source code forked for DevOps containerization and CI/CD practice.)
 
 I built this twice. The 1st version ran locally on Windows with a basic Jenkins pipeline. This version is a full rebuild on EC2, done properly this time, with real CD through Ansible instead of manually deploying by hand.
 
@@ -8,10 +8,6 @@ I built this twice. The 1st version ran locally on Windows with a basic Jenkins 
 ![App Running](screenshots/app-browser.png)
 
 ## Tech Stack
-
-## Tech Stack
-
-**Application (built by [Shivank](https://github.com/ShivankK26)):** React, Vite, Node.js, Express.js, MongoDB, Mongoose
 
 **DevOps (my work):** Git, Docker, Docker Compose, Jenkins, Ansible, Nginx, AWS EC2
 
@@ -54,7 +50,7 @@ Deploy (Ansible)
 
 The frontend and backend each have a multi-stage, Alpine-based Dockerfile (`node:20-alpine`, using `npm ci` for consistent installs). The frontend is built with Vite and served through Nginx; the backend runs as a plain Node/Express container.
 
-MongoDB uses a named volume so data survives restarts, and a healthcheck make sure the backend only starts once MongoDB is actually ready,not just once the container has started.
+MongoDB uses a named volume so data survives restarts, and a healthcheck makes sure the backend only starts once MongoDB is actually ready, not just once the container has started.
 
 To run the application locally:
 
@@ -126,7 +122,7 @@ If you want to set this up on your own EC2 instances:
 ### Jenkins Dashboard & Build History
 ![Jenkins Dashboard](screenshots/jenkins-dashboard.png)
 
-### Running Containers on Instance A
+### Running Containers on App Server
 ![Running Containers](screenshots/containers.png)
 
 
